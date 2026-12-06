@@ -53,7 +53,7 @@ test("Ryogan abre a vitrine com rota histórica, fontes e tradução", () => {
   assert(searchContent("monólito modular", "project").some(entry => entry.href === "/work/judo-exam-platform"));
   assert(searchContent("RBAC", "project", "en").some(entry => entry.href === "/en/work/judo-exam-platform"));
 });
-test("projetos recentes entram na busca nos dois idiomas", () => {
+test("projetos e estudos recentes entram na busca nos dois idiomas", () => {
   const projectSlugs = ["year-in-code", "dona-sobrancelha", "quadrafacil", "open-cv-template"];
   for (const locale of ["pt", "en"]) {
     const prefix = locale === "en" ? "/en" : "";
@@ -62,6 +62,8 @@ test("projetos recentes entram na busca nos dois idiomas", () => {
       assert(project);
       assert(searchContent(project.title, "project", locale).some(entry => entry.href === `${prefix}/work/${slug}`));
     }
+    const query = locale === "pt" ? "busca em largura" : "breadth-first search";
+    assert(searchContent(query, "learning", locale).some(entry => entry.href === `${prefix}/learning#entendendo-algoritmos`));
   }
 });
 test("Kanban e Plateia refletem o escopo verificável dos repositórios", () => {

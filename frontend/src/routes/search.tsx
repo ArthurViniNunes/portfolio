@@ -11,7 +11,7 @@ export default function Search() {
 	const hydrated = useHydrated();
 	const [params, setParams] = useSearchParams();
 	const query = hydrated ? (params.get("q") ?? "").trim() : "";
-	const kinds: SearchKind[] = ["project", "engineering", "career"];
+	const kinds: SearchKind[] = ["project", "engineering", "learning", "career"];
 	const rawKind = hydrated ? params.get("tipo") : null;
 	const kind = kinds.find((item) => item === rawKind);
 	const results = searchContent(query, kind, locale);

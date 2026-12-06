@@ -10,6 +10,7 @@ O portfólio está sendo construído com React e TypeScript. A primeira versão 
 
 - **Projetos:** casos com problema, solução, decisões técnicas, fontes e estado editorial.
 - **Engenharia:** ADRs e documentos que explicam como o próprio portfólio foi construído.
+- **Aprendizado:** estudos de algoritmos com explicações, análise de complexidade e exercícios.
 - **Sobre:** trajetória profissional e acadêmica, interesses e comentários de pessoas com quem trabalhei.
 - **Currículos:** entradas para as versões DevOps, Full Stack e Engenharia de Software.
 - **Contato:** e-mail, GitHub e LinkedIn, sem formulário ou API intermediária.
@@ -83,7 +84,6 @@ O diretório `docs/design/estudo-visual-estatico/` é uma exploração visual in
 O portfólio está funcional para desenvolvimento local e revisão de conteúdo. Ainda há algumas pendências conscientes:
 
 - os três PDFs de currículo são links provisórios até que os arquivos finais sejam adicionados;
-- Learning continua com estado vazio até haver estudos autorais prontos para publicação;
 - as capturas históricas de Home Expense Control e Kanban ainda precisam de comparação com as interfaces atuais;
 - a revisão visual foi feita em navegador conectado, mas Lighthouse em produção, leitor de tela e testes em aparelhos físicos continuam pendentes.
 

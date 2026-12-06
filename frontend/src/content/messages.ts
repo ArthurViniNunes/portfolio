@@ -210,11 +210,15 @@ const pt = {
 	learning: {
 		title: "Estudos com problema, caminho e solução.",
 		description:
-			"Um espaço para algoritmos e notas técnicas, com explicações e código próprio.",
-		empty: "Nenhum estudo publicado ainda",
-		emptyText:
-			"As primeiras resoluções serão publicadas com problema, abordagem, solução e referências.",
-		action: "Explorar decisões de engenharia",
+			"Resoluções comentadas e notas de estudo sobre algoritmos e estruturas de dados.",
+		action: "Ler no GitHub",
+		seriesDescription:
+			"Segui a trilha do NeetCode para resolver problemas em Python e compartilhar no LinkedIn o raciocínio por trás das soluções, as alternativas e o custo de cada abordagem.",
+		seriesIntro: "Ler a apresentação da série",
+		codeRepository: "Ver repositório no GitHub",
+		topics: "Tópicos da série",
+		readPost: "Ler no LinkedIn",
+		readCode: "Ver código",
 	},
 	engineering: {
 		title: "Decisões que sustentam o produto.",
@@ -243,6 +247,7 @@ const pt = {
 		kinds: {
 			project: "Projetos",
 			engineering: "Engenharia",
+			learning: "Aprendizado",
 			career: "Carreira",
 		},
 		count: "resultados para",
@@ -472,11 +477,15 @@ const en: typeof pt = {
 	learning: {
 		title: "Studies with a problem, a path and a solution.",
 		description:
-			"A place for algorithms and technical notes, with explanations and original code.",
-		empty: "No studies published yet",
-		emptyText:
-			"The first solutions will include the problem, approach, solution and references.",
-		action: "Explore engineering decisions",
+			"Worked solutions and study notes on algorithms and data structures.",
+		action: "Read on GitHub",
+		seriesDescription:
+			"I followed the NeetCode roadmap to solve problems in Python and shared the reasoning, alternatives and trade-offs on LinkedIn. The original posts are in Portuguese.",
+		seriesIntro: "Read the series introduction",
+		codeRepository: "View the GitHub repository",
+		topics: "Topics in this series",
+		readPost: "Read on LinkedIn",
+		readCode: "View code",
 	},
 	engineering: {
 		title: "Decisions that support the product.",
@@ -504,6 +513,7 @@ const en: typeof pt = {
 		kinds: {
 			project: "Projects",
 			engineering: "Engineering",
+			learning: "Learning",
 			career: "Career",
 		},
 		count: "results for",

@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { getStudies } from "../src/content/learning.ts";
 import { localizedPath } from "../src/content/locale.ts";
 import { messages } from "../src/content/messages.ts";
+import { getNeetcodeTopics, neetcode } from "../src/content/neetcode.ts";
 import { profile } from "../src/content/profile.ts";
 import { getProjects } from "../src/content/projects.ts";
 import { recommendations } from "../src/content/recommendations.ts";
@@ -27,7 +29,7 @@ for (const locale of ["pt", "en"]) {
 		["/about", c.about.title],
 		["/resume", c.resume.title],
 		["/contact", c.contact.title],
-		["/learning", c.learning.empty],
+		["/learning", c.learning.title],
 		["/engineering", c.engineering.title],
 		["/search", c.search.label],
 		["/404", c.error.title],
@@ -64,6 +66,25 @@ for (const locale of ["pt", "en"]) {
 		if (path === "/" || path === "/work") {
 			assert(rendered.includes(flagship.title));
 			assert(rendered.includes(flagship.kind));
+		}
+		if (path === "/learning") {
+			for (const study of getStudies(locale)) {
+				assert(decoded.includes(study.title));
+				assert(rendered.includes(`id="${study.id}"`));
+				assert(rendered.includes(`href="${study.url}"`));
+			}
+			assert(decoded.includes(neetcode.title[locale]));
+			assert(rendered.includes(`href="${neetcode.introduction}"`));
+			for (const topic of getNeetcodeTopics(locale)) {
+				assert(rendered.includes(`href="#${topic.id}"`));
+				assert(rendered.includes(`id="${topic.id}"`));
+				for (const exercise of topic.exercises) {
+					assert(rendered.includes(`id="${exercise.id}"`));
+					assert(decoded.includes(exercise.title));
+					assert(rendered.includes(`href="${exercise.post}"`));
+					assert(rendered.includes(`href="${exercise.code}"`));
+				}
+			}
 		}
 		if (path === "/" || path === "/about") {
 			for (const item of recommendations) {

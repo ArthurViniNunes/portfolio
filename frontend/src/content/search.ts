@@ -1,13 +1,15 @@
+import { getStudies } from "./learning.ts";
 import type { Locale } from "./locale.ts";
 import { localizedPath } from "./locale.ts";
 import { messages } from "./messages.ts";
+import { getNeetcodeTopics, neetcode } from "./neetcode.ts";
 import { profile } from "./profile.ts";
 import { getProjects } from "./projects.ts";
 import { recommendations } from "./recommendations.ts";
 import { getResumes } from "./resumes.ts";
 import { getEngineering, site } from "./site.ts";
 
-export type SearchKind = "project" | "engineering" | "career";
+export type SearchKind = "project" | "engineering" | "learning" | "career";
 export type SearchEntry = {
 	title: string;
 	summary: string;
@@ -59,6 +61,24 @@ export function getSearchEntries(locale: Locale = "pt"): SearchEntry[] {
 			tags: doc.tags,
 			text: [doc.context, doc.choice, doc.consequences].join(" "),
 		})),
+		...getStudies(locale).map((study) => ({
+			title: study.title,
+			summary: study.summary,
+			href: localizedPath(`/learning#${study.id}`, locale),
+			kind: "learning" as const,
+			tags: ["TypeScript"],
+			text: study.topics,
+		})),
+		...getNeetcodeTopics(locale).flatMap((topic) =>
+			topic.exercises.map((exercise) => ({
+				title: exercise.title,
+				summary: exercise.summary,
+				href: localizedPath(`/learning#${exercise.id}`, locale),
+				kind: "learning" as const,
+				tags: [neetcode.title[locale], "Python", topic.title],
+				text: exercise.summary,
+			})),
+		),
 		...getResumes(locale).map((resume) => ({
 			title: resume.title,
 			summary: resume.summary,
