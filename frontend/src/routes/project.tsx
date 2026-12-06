@@ -64,25 +64,25 @@ export default function ProjectPage() {
 					))}
 				</ul>
 				<div className="case-actions">
-					{project.repository && (
+					{project.demo && (
 						<a
 							className="button primary"
+							href={project.demo}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{project.demoLabel ?? c.project.demo}
+							<span className="sr-only">{c.common.newTab}</span>
+						</a>
+					)}
+					{project.repository && (
+						<a
+							className={project.demo ? "button quiet" : "button primary"}
 							href={project.repository}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
 							{c.common.source}
-							<span className="sr-only">{c.common.newTab}</span>
-						</a>
-					)}
-					{project.demo && (
-						<a
-							className="button quiet"
-							href={project.demo}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{c.project.demo}
 							<span className="sr-only">{c.common.newTab}</span>
 						</a>
 					)}

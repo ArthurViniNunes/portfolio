@@ -20,6 +20,7 @@ const placeholders = new Set(
 let count = 0;
 for (const locale of ["pt", "en"]) {
 	const c = messages[locale];
+	const [flagship] = getProjects(locale);
 	const pages = new Map([
 		["/", c.home.title],
 		["/work", c.work.title],
@@ -60,6 +61,10 @@ for (const locale of ["pt", "en"]) {
 			`Conteúdo não pré-renderizado: ${route}`,
 		);
 		assert(rendered.includes('href="/favicon.svg"'), `Marca ausente: ${route}`);
+		if (path === "/" || path === "/work") {
+			assert(rendered.includes(flagship.title));
+			assert(rendered.includes(flagship.kind));
+		}
 		if (path === "/" || path === "/about") {
 			for (const item of recommendations) {
 				assert(
@@ -92,6 +97,12 @@ for (const locale of ["pt", "en"]) {
 			);
 		}
 		count++;
+	}
+	for (const project of getProjects(locale)) {
+		assert(
+			existsSync(resolve(root, "images", project.image)),
+			`Imagem ausente: ${project.image}`,
+		);
 	}
 }
 for (const path of ["404.html", "en/404.html"])

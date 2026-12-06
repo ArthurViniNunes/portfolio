@@ -12,15 +12,19 @@ export default function Work() {
 	const skill = hydrated ? (params.get("tech") ?? "") : "";
 	const skills = [
 		"React",
+		"Next.js",
 		"TypeScript",
 		"Node.js",
 		"Cloudflare",
 		".NET",
 		"PostgreSQL",
+		"HTML",
 	];
 	const visible = !skills.includes(skill)
 		? projects
 		: projects.filter((project) => project.tags.includes(skill));
+	const [flagship] = projects;
+	const showFlagship = visible.includes(flagship);
 	return (
 		<div className="shell page-wrap">
 			<PageIntro
@@ -48,9 +52,14 @@ export default function Work() {
 				</span>
 			</div>
 			<div className="work-list">
-				{visible.map((project) => (
-					<ProjectCard key={project.slug} project={project} featured />
-				))}
+				{showFlagship && <ProjectCard project={flagship} featured />}
+				<div className="project-grid">
+					{visible
+						.filter((project) => project !== flagship)
+						.map((project) => (
+							<ProjectCard key={project.slug} project={project} />
+						))}
+				</div>
 			</div>
 		</div>
 	);

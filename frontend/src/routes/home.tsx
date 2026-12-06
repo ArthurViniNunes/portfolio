@@ -10,7 +10,7 @@ export const meta = (args: Parameters<typeof pageMeta>[1]) =>
 	pageMeta("home", args);
 export default function Home() {
 	const c = useCopy();
-	const projects = getProjects(useLocale());
+	const [flagship, ...projects] = getProjects(useLocale());
 	return (
 		<>
 			<Hero>
@@ -22,8 +22,8 @@ export default function Home() {
 						<h1 id="hero-title">{c.home.title}</h1>
 						<p className="lead">{c.home.description}</p>
 						<div className="actions">
-							<Link className="button primary" to="/work">
-								{c.home.work}
+							<Link className="button primary" to={`/work/${flagship.slug}`}>
+								{c.home.flagship}
 							</Link>
 							<Link className="button quiet" to="/resume">
 								{c.home.resume}
@@ -62,9 +62,9 @@ export default function Home() {
 						{c.common.allProjects}
 					</Link>
 				</div>
-				<ProjectCard project={projects[0]} featured />
+				<ProjectCard project={flagship} featured />
 				<div className="project-grid">
-					{projects.slice(1, 3).map((project) => (
+					{projects.slice(0, 2).map((project) => (
 						<ProjectCard key={project.slug} project={project} />
 					))}
 				</div>

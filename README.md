@@ -14,7 +14,7 @@ O portfólio está sendo construído com React e TypeScript. A primeira versão 
 - **Currículos:** entradas para as versões DevOps, Full Stack e Engenharia de Software.
 - **Contato:** e-mail, GitHub e LinkedIn, sem formulário ou API intermediária.
 
-O projeto em destaque é a [Plataforma de Exames de Judô](https://github.com/ArthurViniNunes/judo-exam-platform), um produto publicado para aplicar avaliações técnicas e de kata, preservar a autoria dos avaliadores e acompanhar a evolução dos alunos. O case reúne interface mobile-first, regras de negócio testadas, autenticação, D1, ADRs e CI/CD na Cloudflare. A [aplicação está disponível online](https://judo-exam-platform.judo-rogerio-cruz.workers.dev/).
+Meu principal produto é o [Ryogan](https://ryogan.pages.dev/), uma plataforma para academias de judô que acompanha o aluno do estudo à graduação. Professores usam o produto para organizar eventos, aplicar avaliações técnicas e de kata e acompanhar resultados pelo celular. O estudo de caso reúne a jornada de uso, as decisões de arquitetura e referências para o [código](https://github.com/ArthurViniNunes/judo-exam-platform).
 
 ## Como executar
 
@@ -84,7 +84,7 @@ O portfólio está funcional para desenvolvimento local e revisão de conteúdo.
 
 - os três PDFs de currículo são links provisórios até que os arquivos finais sejam adicionados;
 - Learning continua com estado vazio até haver estudos autorais prontos para publicação;
-- as capturas históricas de Plateia, Home Expense Control e Kanban ainda precisam de comparação com as interfaces atuais;
+- as capturas históricas de Home Expense Control e Kanban ainda precisam de comparação com as interfaces atuais;
 - a revisão visual foi feita em navegador conectado, mas Lighthouse em produção, leitor de tela e testes em aparelhos físicos continuam pendentes.
 
 Essas lacunas aparecem na [auditoria do POM](docs/design/auditoria-pom.md), em vez de serem preenchidas com métricas ou experiências inventadas. A [lista de pendências editoriais](docs/content/pendencias-editoriais.md) separa os textos e as evidências que ainda dependem de mim; as próximas melhorias do produto estão em [recomendações](docs/design/recomendacoes-de-produto.md).

@@ -72,7 +72,7 @@ export function ProjectCard({
 				/>
 			</Link>
 			<div className="project-card-copy">
-				<p className="eyebrow">{featured ? c.home.featured : project.kind}</p>
+				<p className="eyebrow">{project.kind}</p>
 				<h3>
 					<Link to={`/work/${project.slug}`}>{project.title}</Link>
 				</h3>
@@ -90,14 +90,14 @@ export function ProjectCard({
 					>
 						{c.common.readProject} <span aria-hidden="true">↗</span>
 					</Link>
-					{featured && project.demo && (
+					{project.demo && (
 						<a
 							className="text-link"
 							href={project.demo}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							{c.project.demo}
+							{project.demoLabel ?? c.project.demo}
 							<span className="sr-only"> {c.common.newTab}</span>
 						</a>
 					)}

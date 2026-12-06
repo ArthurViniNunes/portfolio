@@ -31,15 +31,19 @@ test("smash-or-pass preserva autoria em equipe", () => {
     assert(searchContent(locale === "pt" ? "receitas" : "recipes", "project", locale).some(entry => entry.title === "Smash or Pass"));
   }
 });
-test("plataforma de judô abre a vitrine com fontes e tradução", () => {
+test("Ryogan abre a vitrine com rota histórica, fontes e tradução", () => {
   const [project] = getProjects();
   const english = getProjects("en")[0];
   const [engineering] = getEngineering();
   assert.equal(project.slug, "judo-exam-platform");
+  assert.equal(project.title, "Ryogan");
+  assert.equal(english.slug, project.slug);
+  assert.equal(english.title, project.title);
   assert.equal(engineering.slug, "judo-modular-edge");
   assert(engineering.adrUrl.includes("003-monolito-modular.md"));
   assert.equal(project.imageSource, "production");
-  assert.equal(project.demo, "https://judo-exam-platform.judo-rogerio-cruz.workers.dev");
+  assert.equal(project.demo, "https://ryogan.pages.dev/");
+  assert(searchContent("Ryogan", "project", "en").some(entry => entry.href === "/en/work/judo-exam-platform"));
   assert(project.engineering.some(item => item.includes("Cloudflare Workers")));
   assert.equal(project.architecture.decisions.length, 4);
   assert(project.architecture.decisions.some(item => item.href.includes("003-monolito-modular.md")));
@@ -49,6 +53,17 @@ test("plataforma de judô abre a vitrine com fontes e tradução", () => {
   assert(searchContent("monólito modular", "project").some(entry => entry.href === "/work/judo-exam-platform"));
   assert(searchContent("RBAC", "project", "en").some(entry => entry.href === "/en/work/judo-exam-platform"));
 });
+test("projetos recentes entram na busca nos dois idiomas", () => {
+  const projectSlugs = ["year-in-code", "dona-sobrancelha", "quadrafacil", "open-cv-template"];
+  for (const locale of ["pt", "en"]) {
+    const prefix = locale === "en" ? "/en" : "";
+    for (const slug of projectSlugs) {
+      const project = getProjects(locale).find(item => item.slug === slug);
+      assert(project);
+      assert(searchContent(project.title, "project", locale).some(entry => entry.href === `${prefix}/work/${slug}`));
+    }
+  }
+});
 test("Kanban e Plateia refletem o escopo verificável dos repositórios", () => {
   const kanban = getProjects().find(project => project.slug === "kanban-realtime");
   assert(kanban.engineering.some(item => item.includes("Socket.IO")));
@@ -57,5 +72,5 @@ test("Kanban e Plateia refletem o escopo verificável dos repositórios", () => 
   const plateia = getProjects().find(project => project.slug === "plateia-ingressos");
   assert.equal(plateia.status, "documentado");
   assert.equal(plateia.repository, "https://github.com/ArthurViniNunes/plateia");
-  assert(plateia.result.includes("pagamento real"));
+  assert(plateia.result.includes("pagamento simulado"));
 });

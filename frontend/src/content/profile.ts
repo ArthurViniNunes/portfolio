@@ -16,7 +16,7 @@ const pt = {
 	story:
 		"Minha experiência passa por uma plataforma educacional na PC4 e por um sistema de telemarketing na TEVOS. Entre interfaces, APIs e bancos de dados, aprendi a olhar para o produto inteiro e a trabalhar com as pessoas que o constroem.",
 	story2:
-		"No smash-or-pass, assumi a liderança técnica da equipe em uma aplicação para descobrir e compartilhar receitas. Hoje também dedico parte do meu tempo à monitoria de programação e ao Tatame Cidadão. Ensinar e construir em equipe são formas de colocar o que aprendo em prática.",
+		"Hoje desenvolvo o Ryogan, meu principal produto, para apoiar professores e alunos na preparação e na aplicação dos exames de judô. Também liderei tecnicamente a equipe do Smash or Pass e dedico parte do meu tempo à monitoria de programação e ao Tatame Cidadão.",
 	education: "Ciência da Computação · UFC · 2023–2027 (em andamento)",
 	journeyTitle: "Onde venho construindo essa experiência.",
 	journey: [
@@ -110,7 +110,7 @@ const en: typeof pt = {
 	story:
 		"My experience spans an education platform at PC4 and a telemarketing system at TEVOS. Working across interfaces, APIs and databases taught me to look at the whole product and collaborate with the people building it.",
 	story2:
-		"On smash-or-pass, I took the technical lead on a team building an application to discover and share recipes. I also devote time to supporting programming students and contributing to Tatame Cidadão. Teaching and building with others are ways to put what I learn into practice.",
+		"I now develop Ryogan, my flagship product, to help instructors and students prepare for and run judo exams. I also took the technical lead on Smash or Pass and devote part of my time to supporting programming students and contributing to Tatame Cidadão.",
 	education: "Computer Science · UFC · 2023–2027 (in progress)",
 	journeyTitle: "Where I've been building that experience.",
 	journey: [

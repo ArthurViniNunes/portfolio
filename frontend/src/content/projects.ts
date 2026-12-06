@@ -14,6 +14,7 @@ export type Project = {
 	tags: string[];
 	repository?: string;
 	demo?: string;
+	demoLabel?: string;
 	team?: string;
 	imageSource?: "repository" | "production";
 	sourceNote: string;
@@ -34,33 +35,42 @@ export type ProjectReference = {
 export const projects: Project[] = [
 	{
 		slug: "judo-exam-platform",
-		title: "Plataforma de Exames de Judô",
-		kind: "Produto principal · avaliação esportiva",
+		title: "Ryogan",
+		kind: "Produto principal",
 		summary:
-			"Produto mobile-first que conduz a jornada completa do exame de judô — teórico, técnico e kata — e coordena alunos, avaliadores e eventos da Associação Judô Rogério Cruz.",
+			"Plataforma de exames de judô que acompanha o aluno do estudo à graduação e ajuda professores a organizar eventos, avaliar pelo celular e acompanhar a evolução da turma.",
 		problem:
 			"O exame reunia matrizes extensas, fichas dispersas e decisões difíceis de consolidar. Em um mesmo dia, vários avaliadores precisam trabalhar pelo celular, preservar autoria, lidar com conexão instável e acompanhar candidatos — inclusive menores sem e-mail — sem confundir presença, execução, nota e resultado final.",
 		solution:
-			"A plataforma reúne provas teóricas versionadas, avaliação técnica por faixa, kata contínuo, eventos com múltiplos avaliadores, matrícula por QR Code, chamada, relatórios e portal do aluno. Regras oficiais calculam notas e critérios; o judoca consulta correções, evolução, carteirinha, certificado e um catálogo de estudo com 100 técnicas.",
+			"O portal do aluno reúne material de estudo, provas teóricas e histórico de avaliações. No dia do exame, a equipe organiza inscrições e chamada, distribui tarefas entre avaliadores, registra avaliações técnicas e de kata e acompanha notas e promoções. Os avaliadores podem guardar rascunhos no aparelho e sincronizar quando a conexão retorna.",
 		engineering: [
-			"O frontend estático usa Next.js e React; a API modular roda em Cloudflare Workers e acessa o D1 por binding. Frontend e backend têm execução, migração e publicação independentes.",
+			"O frontend estático usa Next.js e React e é publicado no Cloudflare Pages. A API roda em Cloudflare Workers com D1. O pipeline prevê publicação do frontend e migrações versionadas do banco.",
 			"O código segue um monólito modular por capacidade. Identidade, teoria, avaliações, eventos e administração possuem rotas, casos de uso e repositórios próprios; regras de pontuação permanecem em funções puras e testáveis.",
 			"Autenticação separa os contextos de aluno e profissional sobre uma mesma identidade. A API deriva a autoria da sessão, aplica RBAC, armazena apenas hashes de tokens e usa PBKDF2 com salt individual para senhas.",
 			"A operação de evento combina atribuição de tarefas, escrita idempotente e fila offline no aparelho. O catálogo oficial é versionado no código, e correções preservam revisões e auditoria em vez de sobrescrever silenciosamente o histórico.",
-			"GitHub Actions executa testes, lint, tipos e build antes das migrações D1 e do deploy. Um conjunto de 21 ADRs, diagramas C4 e ER, documentação de produto e runbook registra decisões, alternativas, riscos, operação e rollback.",
+			"GitHub Actions verifica testes, lint, tipos e build. As ADRs, os diagramas C4 e o runbook registram escolhas, operação e recuperação.",
 		],
 		result:
-			"Produto publicado e em evolução com frontend, API, autenticação, exames, administração e entrega contínua operacionais. O case demonstra construção de produto, domínio complexo, arquitetura no edge e documentação viva; ainda não há métricas públicas de adoção nem teste de carga publicado.",
-		team: "Idealizado por Paulo Victor R. Alexandre para a Associação Judô Rogério Cruz e desenvolvido por Arthur Vinicius C. Nunes, responsável pela implementação e pela estrutura técnica apresentada neste caso.",
-		image: "judo-exam-platform.png",
+			"O Ryogan está publicado e atende à Associação Judô Rogério Cruz. A demonstração e a homologação com dados fictícios usam ambientes separados. A expansão para outras academias está em preparação. A adaptação para jiu-jitsu está na etapa de pesquisa de requisitos.",
+		team: "Paulo Victor R. Alexandre idealizou a plataforma para a Associação Judô Rogério Cruz. Arthur Nunes desenvolve o Ryogan e é responsável pela arquitetura e pela implementação apresentadas neste caso.",
+		image: "ryogan.webp",
 		imageAlt:
-			"Tela de entrada da Plataforma de Exames de Judô em tema escuro, com apresentação do histórico dos alunos e formulário de acesso",
+			"Página inicial do Ryogan com a chamada Do estudo ao exame de faixa e entradas para alunos e avaliadores",
 		imageSource: "production",
-		tags: ["Next.js", "TypeScript", "Cloudflare Workers", "D1", "Arquitetura"],
+		tags: [
+			"Next.js",
+			"TypeScript",
+			"Cloudflare Workers",
+			"D1",
+			"React",
+			"Cloudflare",
+			"Arquitetura",
+		],
 		repository: "https://github.com/ArthurViniNunes/judo-exam-platform",
-		demo: "https://judo-exam-platform.judo-rogerio-cruz.workers.dev",
+		demo: "https://ryogan.pages.dev/",
+		demoLabel: "Visitar o Ryogan",
 		sourceNote:
-			"Fontes: código, testes, 21 ADRs, diagramas, documentação de produto, runbook e workflow de publicação, revistos em 27/10/2026. A captura veio do ambiente publicado e foi conferida em 17/10/2026; não há métricas públicas de uso.",
+			"Código, decisões de arquitetura e estado de produção conferidos no repositório. Captura da página pública em 06/12/2026.",
 		status: "documentado",
 		architecture: {
 			intro:
@@ -99,7 +109,7 @@ export const projects: Project[] = [
 					href: "https://github.com/ArthurViniNunes/judo-exam-platform/blob/main/docs/architecture/README.md",
 				},
 				{
-					title: "Índice das 21 ADRs",
+					title: "Índice de decisões de arquitetura",
 					description:
 						"Decisões aceitas, propostas e substituídas, sem apagar o histórico.",
 					href: "https://github.com/ArthurViniNunes/judo-exam-platform/blob/main/docs/architecture/adr/README.md",
@@ -109,6 +119,12 @@ export const projects: Project[] = [
 					description:
 						"Deploy, migrações, secrets, backup, recuperação e diagnóstico.",
 					href: "https://github.com/ArthurViniNunes/judo-exam-platform/blob/main/docs/operations/runbook.md",
+				},
+				{
+					title: "Estado do produto e próximos passos",
+					description:
+						"Estado da produção e preparação dos ambientes de demonstração e homologação.",
+					href: "https://github.com/ArthurViniNunes/judo-exam-platform/blob/main/docs/product/next-steps.md",
 				},
 			],
 		},
@@ -124,23 +140,134 @@ export const projects: Project[] = [
 		solution:
 			"Uma aplicação web permite avaliar receitas, desfazer a última interação e priorizar as ainda não avaliadas. Pessoas autenticadas podem cadastrar receitas e comentar; administradores aprovam conteúdos do catálogo.",
 		engineering: [
-			"React e TypeScript na interface; API REST com Node.js, Express, Prisma e PostgreSQL. O back-end separa rotas, controllers, serviços e repositórios.",
-			"Autenticação JWT e controle de acesso por papéis distinguem pessoas usuárias e administradores. A documentação define estados de moderação para conteúdo pendente, aprovado e rejeitado.",
-			"Uploads passam por uma abstração StorageService, com um provider local. Essa separação prepara a troca do armazenamento sem afirmar que já existe integração com nuvem.",
-			"O repositório documenta o modelo de dados, regras de negócio, índices e endpoints; Swagger/OpenAPI descreve a API.",
+			"A primeira publicação reuniu Next.js na Vercel, API Express no Render, PostgreSQL no Neon e imagens no Cloudinary. O deploy exigiu ajustar a geração do Prisma Client, as migrações e o CORS entre os domínios.",
+			"O armazenamento persistente de imagens resolveu a perda de uploads no sistema de arquivos efêmero do servidor. A API usa JWT e papéis para limitar ações administrativas.",
+			"Uma etapa posterior documentou a execução com Docker Compose, incluindo Nginx, PostgreSQL, MinIO e RabbitMQ para processar imagens de forma assíncrona. A auditoria dessa configuração usa DynamoDB.",
 		],
 		result:
-			"Produto em desenvolvimento, com código, documentação e demonstração em vídeo disponíveis. Selecionado pelo autor como seu projeto mais maduro; não há métricas de adoção publicadas aqui.",
-		team: "Projeto acadêmico desenvolvido por Arthur Nunes, João Igor Almeida Gomes, Marcos Antonio Alencar da Rocha Junior e Samyra Vitória Lima de Almeida. O detalhamento das contribuições individuais ainda será acrescentado.",
+			"A versão web pode ser aberta pelo endereço da Vercel. O repositório também documenta a configuração com Docker Compose e suas evidências de execução local.",
+		team: "Projeto acadêmico desenvolvido por Arthur Nunes, João Igor Almeida Gomes, Marcos Antonio Alencar da Rocha Junior e Samyra Vitória Lima de Almeida. Arthur liderou a parte técnica e trabalhou no backend e na publicação.",
 		image: "smash-or-pass.png",
 		imageAlt:
 			"Página inicial do Smash or Pass, capturada no repositório do produto",
 		imageSource: "repository",
 		tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "Prisma"],
 		repository: "https://github.com/ArthurViniNunes/smash-or-pass/",
-		demo: "https://youtu.be/u6gNtyVILso",
+		demo: "https://smash-or-pass-lemon.vercel.app/",
+		demoLabel: "Abrir aplicação",
 		sourceNote:
-			"Fontes: README e docs/architecture/conventions.md do repositório, conferidos em 01/10/2026. Captura publicada em docs/home-image.png.",
+			"Fontes: relato de Arthur no LinkedIn sobre o deploy e guia Docker Compose do repositório. A captura do repositório mostra a versão anterior.",
+		status: "documentado",
+	},
+	{
+		slug: "year-in-code",
+		title: "Year in Code",
+		kind: "Retrospectiva interativa",
+		summary:
+			"Uma retrospectiva do GitHub que transforma contribuições públicas em capítulos sobre atividade, projetos e linguagens, com um pôster para baixar.",
+		problem:
+			"O calendário do GitHub mostra a atividade por dia. Uma retrospectiva precisa dar contexto a esses números e mostrar padrões que sejam fáceis de entender e compartilhar.",
+		solution:
+			"O visitante informa um usuário do GitHub e escolhe o ano. A retrospectiva mostra períodos de maior atividade, sequências de contribuições, linguagens e projetos. No fim, é possível baixar um pôster em formato quadrado ou vertical.",
+		engineering: [
+			"React e Vite compõem uma aplicação bilíngue e estática. O navegador consulta a API pública do GitHub e um serviço de calendário de contribuições.",
+			"O pôster é desenhado em Canvas e exportado como PNG. A interface respeita a preferência por movimento reduzido.",
+			"O ranking compara commits públicos com uma amostra de perfis e apresenta o tamanho da amostra e a data de corte.",
+		],
+		result: "Aplicação publicada no Cloudflare Pages em português e inglês.",
+		image: "year-in-code.webp",
+		imageAlt:
+			"Página inicial do Year in Code com um campo para informar o usuário do GitHub e escolher o ano",
+		imageSource: "production",
+		tags: ["React", "Vite", "GitHub API", "Canvas", "Cloudflare"],
+		demo: "https://yearincode.pages.dev/",
+		demoLabel: "Criar retrospectiva",
+		sourceNote:
+			"Descrição conferida no código e no README do projeto. Captura da página pública em 06/12/2026.",
+		status: "documentado",
+	},
+	{
+		slug: "dona-sobrancelha",
+		title: "Dona Sobrancelha",
+		kind: "Site comercial",
+		summary:
+			"Site do estúdio Dona Sobrancelha em Fortaleza, com procedimentos, apresentação da equipe e agendamento pelo WhatsApp.",
+		problem:
+			"Quem chega ao estúdio por uma rede social precisa encontrar os procedimentos, o endereço e o canal de agendamento com facilidade no celular.",
+		solution:
+			"Reuni procedimentos, fotos da equipe, localização e acesso ao Instagram em uma página com atalho de agendamento pelo WhatsApp.",
+		engineering: [
+			"O site usa HTML, CSS e JavaScript e é servido diretamente a partir de arquivos estáticos.",
+			"O GitHub Actions publica a pasta pública no Cloudflare Pages sem uma etapa de compilação.",
+		],
+		result:
+			"Site público com navegação por procedimentos, estúdio e localização.",
+		image: "dona-sobrancelha.webp",
+		imageAlt:
+			"Página inicial do estúdio Dona Sobrancelha com foto, apresentação e botão de agendamento",
+		imageSource: "production",
+		tags: ["HTML", "CSS", "JavaScript", "Cloudflare"],
+		repository: "https://github.com/ArthurViniNunes/dona-sombrancelha",
+		demo: "https://donasobrancelhaa.pages.dev/",
+		demoLabel: "Visitar o site",
+		sourceNote:
+			"README, workflow e página publicada conferidos em 06/12/2026, data da captura.",
+		status: "documentado",
+	},
+	{
+		slug: "quadrafacil",
+		title: "QuadraFácil",
+		kind: "Reservas esportivas",
+		summary:
+			"Sistema de agendamento de quadras esportivas com consulta de horários, reservas e painel administrativo.",
+		problem:
+			"Centralizar a agenda de quadras e ajudar jogadores e administradores a evitar reservas com horários sobrepostos.",
+		solution:
+			"Jogadores consultam quadras por data e gerenciam suas reservas. Administradores acompanham indicadores, mantêm cadastros e consultam as reservas do sistema.",
+		engineering: [
+			"Frontend em React e Material UI, com API Express e persistência em PostgreSQL via Prisma.",
+			"A aplicação verifica a sobreposição de horários ao criar ou atualizar reservas. O banco impede a duplicação exata de um intervalo para a mesma quadra e data.",
+		],
+		result:
+			"Entrega acadêmica com código, modelo de dados e instruções de execução no repositório.",
+		team: "Projeto em equipe do Squad 03 no desafio DFS-2026.2 do Avanti Bootcamp Full Stack, do Instituto Atlântico.",
+		image: "quadrafacil.webp",
+		imageAlt:
+			"Página inicial do QuadraFácil com apresentação do sistema de reserva de quadras",
+		imageSource: "repository",
+		tags: ["React", "Node.js", "PostgreSQL", "Prisma"],
+		repository:
+			"https://github.com/ArthurViniNunes/sports-court-booking-system",
+		sourceNote:
+			"README do projeto e relato de apresentação do Squad 03 no LinkedIn de Arthur. Captura da aplicação executada localmente a partir do repositório público.",
+		status: "documentado",
+	},
+	{
+		slug: "open-cv-template",
+		title: "Open CV Template",
+		kind: "Código aberto",
+		summary:
+			"Modelo de currículo responsivo e pronto para impressão, em HTML, CSS e JavaScript, para copiar, personalizar e publicar.",
+		problem:
+			"Estudantes e profissionais precisam de uma maneira simples de criar um currículo online e gerar uma versão adequada para impressão.",
+		solution:
+			"O repositório oferece um modelo editável e um guia de personalização. A mesma página funciona como currículo online e como ponto de partida para a versão impressa.",
+		engineering: [
+			"HTML, CSS e JavaScript sem bibliotecas externas. As regras de impressão são mantidas na folha de estilos do próprio modelo.",
+			"Os arquivos estáticos podem ser publicados pelo GitHub Pages. O projeto usa licença MIT.",
+		],
+		result:
+			"Modelo em código aberto com instruções de uso e exemplo de currículo publicado.",
+		image: "open-cv-template.webp",
+		imageAlt:
+			"Modelo de currículo no navegador, com campos de exemplo e opção de impressão",
+		imageSource: "repository",
+		tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+		repository: "https://github.com/ArthurViniNunes/open-CV-template",
+		demo: "https://arthurvininunes.github.io/Curriculum-Vitae/",
+		demoLabel: "Ver exemplo publicado",
+		sourceNote:
+			"README e publicação de lançamento no LinkedIn de Arthur. A captura usa os dados de exemplo do template.",
 		status: "documentado",
 	},
 	{
@@ -210,15 +337,16 @@ export const projects: Project[] = [
 			"O QR Code aponta para um ingresso compartilhável com código opaco. A portaria consulta o estado no servidor para rejeitar reutilização e ingressos de eventos cancelados.",
 		],
 		result:
-			"MVP com repositório, ADRs, testes e demonstração web publicados. Não há pagamento real nem métricas públicas de adoção; a captura exibida é histórica.",
-		image: "plateia.webp",
+			"A demonstração pública tem um catálogo visual inspirado em cartazes de eventos. O fluxo de compra usa pagamento simulado, sem cobrança real.",
+		image: "plateia-atual.webp",
 		imageAlt:
-			"Interface de seleção de assentos do Plateia em uma captura histórica",
+			"Página inicial do Plateia com apresentação da agenda de eventos em amarelo e azul",
+		imageSource: "production",
 		tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "Ingressos"],
 		repository: "https://github.com/ArthurViniNunes/plateia",
 		demo: "https://plateia-ingressos.vercel.app/",
 		sourceNote:
-			"Fontes: README, ADRs e testes do repositório Plateia, revistos em 14/10/2026; demonstração pública acessível nessa data. Captura do portfólio anterior, ainda não comparada com a interface atual.",
+			"Fontes: README, ADRs e testes do repositório Plateia. Captura da página pública em 06/12/2026.",
 		status: "documentado",
 	},
 ];
@@ -232,28 +360,37 @@ function baseProject(slug: string): Project {
 const english: Project[] = [
 	{
 		...baseProject("judo-exam-platform"),
-		kind: "Flagship product · sports assessment",
+		kind: "Flagship product",
 		summary:
-			"A mobile-first product that covers the full judo exam journey — theory, technique and kata — while coordinating students, evaluators and events at Associação Judô Rogério Cruz.",
+			"A judo exam platform that takes students from study to belt promotion and helps instructors organize events, assess students on their phones and track progress.",
 		problem:
 			"The exam process combined large matrices, scattered forms and results that were hard to consolidate. On the same day, multiple evaluators need to work from their phones, preserve authorship, tolerate unstable connectivity and follow candidates — including minors without email — without mixing up attendance, execution, scores and final outcomes.",
 		solution:
-			"The platform brings together versioned theory exams, belt-specific technical assessment, continuous kata scoring, multi-evaluator events, QR enrollment, attendance, reports and a student portal. Official rules calculate scores and criteria; students can review corrections, progress, their digital card, certificates and a study catalog with 100 techniques.",
+			"The student portal brings together study materials, theory exams and assessment history. On exam day, staff manage registration and attendance, assign tasks, record technical assessments and kata scoring, and track grades and promotions. Evaluators can keep drafts on their devices and sync when the connection returns.",
 		engineering: [
-			"The static frontend uses Next.js and React; the modular API runs on Cloudflare Workers and accesses D1 through a binding. Frontend and backend have independent local, migration and deployment workflows.",
+			"The static Next.js and React frontend is deployed to Cloudflare Pages. The API runs on Cloudflare Workers with D1. The delivery pipeline publishes the frontend and applies versioned database migrations.",
 			"The code follows a capability-oriented modular monolith. Identity, theory, assessments, events and administration each own routes, use cases and repositories, while scoring rules remain pure and testable.",
 			"Authentication separates student and professional contexts over one identity. The API derives authorship from the session, enforces RBAC, stores session token hashes only and protects passwords with PBKDF2 and an individual salt.",
 			"Event operations combine task ownership, idempotent writes and an offline queue on the device. The official catalog is versioned in code, and corrections preserve revisions and audit history instead of silently overwriting records.",
-			"GitHub Actions runs tests, lint, type checks and builds before D1 migrations and deployment. A set of 21 ADRs, C4 and ER diagrams, product documentation and a runbook records decisions, alternatives, risks, operations and rollback.",
+			"GitHub Actions runs tests, lint, type checks and builds. ADRs, C4 diagrams and the runbook document decisions, operations and recovery.",
 		],
 		result:
-			"A deployed, evolving product with an operational frontend, API, authentication, exams, administration and continuous delivery. The case demonstrates product building, a complex domain, edge architecture and living documentation; no public adoption metrics or published load test are available yet.",
-		team: "Conceived by Paulo Victor R. Alexandre for Associação Judô Rogério Cruz and developed by Arthur Vinicius C. Nunes, who is responsible for the implementation and technical structure presented in this case study.",
-		tags: ["Next.js", "TypeScript", "Cloudflare Workers", "D1", "Architecture"],
+			"Ryogan is live and serves Associação Judô Rogério Cruz. The demo and acceptance testing use separate environments with fictional data. Expansion to other academies is in preparation. A jiu-jitsu version is at the requirements research stage.",
+		team: "Paulo Victor R. Alexandre conceived the platform for Associação Judô Rogério Cruz. Arthur Nunes develops Ryogan and is responsible for the architecture and implementation shown here.",
+		tags: [
+			"Next.js",
+			"TypeScript",
+			"Cloudflare Workers",
+			"D1",
+			"React",
+			"Cloudflare",
+			"Architecture",
+		],
+		demoLabel: "Visit Ryogan",
 		imageAlt:
-			"Dark-theme sign-in screen for the Judo Exam Platform, with student history messaging and the access form",
+			"Ryogan homepage with the headline From study to belt exam and sign-in links for students and evaluators",
 		sourceNote:
-			"Sources: code, tests, 21 ADRs, diagrams, product documentation, runbook and deployment workflow, reviewed on October 27, 2026. The production screenshot was checked on October 17, 2026; no public usage metrics are available.",
+			"Code, architecture decisions and production status checked against the repository. Public homepage captured on December 6, 2026.",
 		architecture: {
 			intro:
 				"Decisions are not presented as a final stack description alone. The repository keeps the context, rejected alternatives and consequences that guided each product change.",
@@ -291,7 +428,7 @@ const english: Project[] = [
 					href: "https://github.com/ArthurViniNunes/judo-exam-platform/blob/main/docs/architecture/README.md",
 				},
 				{
-					title: "Index of all 21 ADRs",
+					title: "Architecture decision index",
 					description:
 						"Accepted, proposed and superseded decisions without erasing history.",
 					href: "https://github.com/ArthurViniNunes/judo-exam-platform/blob/main/docs/architecture/adr/README.md",
@@ -301,6 +438,12 @@ const english: Project[] = [
 					description:
 						"Deployment, migrations, secrets, backup, recovery and diagnostics.",
 					href: "https://github.com/ArthurViniNunes/judo-exam-platform/blob/main/docs/operations/runbook.md",
+				},
+				{
+					title: "Product status and next steps",
+					description:
+						"Production status and preparation of the demo and acceptance-testing environments.",
+					href: "https://github.com/ArthurViniNunes/judo-exam-platform/blob/main/docs/product/next-steps.md",
 				},
 			],
 		},
@@ -315,17 +458,101 @@ const english: Project[] = [
 		solution:
 			"A web application lets people rate recipes, undo the latest interaction and prioritize recipes they have not rated. Signed-in users can publish recipes and comments; administrators approve catalog content.",
 		engineering: [
-			"React and TypeScript power the interface; the REST API uses Node.js, Express, Prisma and PostgreSQL. The back end separates routes, controllers, services and repositories.",
-			"JWT authentication and role-based access distinguish users and administrators. The documentation defines pending, approved and rejected moderation states.",
-			"Uploads use a StorageService abstraction with a local provider. This prepares for a storage change without claiming that cloud storage is already integrated.",
-			"The repository documents the data model, business rules, indexes and endpoints; Swagger/OpenAPI describes the API.",
+			"The first release combined Next.js on Vercel, an Express API on Render, PostgreSQL on Neon and images on Cloudinary. Deploying it required fixing Prisma Client generation, migrations and cross-domain CORS settings.",
+			"Persistent image storage addressed the loss of uploaded files on the server's ephemeral filesystem. The API uses JWT and roles to restrict administrative actions.",
+			"A later milestone documented a Docker Compose setup with Nginx, PostgreSQL, MinIO and RabbitMQ for asynchronous image processing. That setup uses DynamoDB for audit logs.",
 		],
 		result:
-			"A product in development with available code, documentation and a video demo. Selected by the author as his most mature project; no adoption metrics are published here.",
-		team: "An academic project built by Arthur Nunes, João Igor Almeida Gomes, Marcos Antonio Alencar da Rocha Junior and Samyra Vitória Lima de Almeida. A breakdown of individual contributions will be added later.",
+			"The web version is available on Vercel. The repository also documents the Docker Compose setup and includes evidence from a local run.",
+		team: "An academic project built by Arthur Nunes, João Igor Almeida Gomes, Marcos Antonio Alencar da Rocha Junior and Samyra Vitória Lima de Almeida. Arthur took the technical lead and worked on the backend and deployment.",
+		demoLabel: "Open application",
 		imageAlt: "Smash or Pass home page, captured in the product repository",
 		sourceNote:
-			"Sources: repository README and docs/architecture/conventions.md, reviewed on October 1, 2026. Screenshot published in docs/home-image.png.",
+			"Sources: Arthur's LinkedIn post on the deployment and the repository's Docker Compose guide. The repository screenshot shows the previous version.",
+	},
+	{
+		...baseProject("year-in-code"),
+		kind: "Interactive year in review",
+		summary:
+			"A GitHub year in review that turns public contributions into chapters about activity, projects and languages, with a downloadable poster.",
+		problem:
+			"The GitHub calendar displays activity day by day. A year in review needs to put the numbers in context and show patterns people can understand and share.",
+		solution:
+			"Visitors enter a GitHub username and pick a year. The story shows peak activity, contribution streaks, languages and projects. At the end, they can download a square or vertical poster.",
+		engineering: [
+			"React and Vite power the bilingual static app. The browser queries the public GitHub API and a contribution calendar service.",
+			"The poster is drawn on Canvas and exported as a PNG. The interface respects reduced-motion preferences.",
+			"The ranking compares public commits against a sample of profiles and displays the sample size and cutoff date.",
+		],
+		result: "Published on Cloudflare Pages in Portuguese and English.",
+		imageAlt:
+			"Year in Code homepage with fields for a GitHub username and year",
+		demoLabel: "Create a recap",
+		sourceNote:
+			"Description checked against the source code and README. Public homepage captured on December 6, 2026.",
+	},
+	{
+		...baseProject("dona-sobrancelha"),
+		kind: "Business website",
+		summary:
+			"A website for the Dona Sobrancelha studio in Fortaleza, covering its services, team and booking through WhatsApp.",
+		problem:
+			"People arriving from social media need to find treatments, the address and a way to book on their phones.",
+		solution:
+			"I brought services, team photos, location and Instagram together on one page with a direct link to book via WhatsApp.",
+		engineering: [
+			"The site uses HTML, CSS and JavaScript and is served from static files.",
+			"GitHub Actions deploys the public directory to Cloudflare Pages without a build step.",
+		],
+		result:
+			"A live site with sections for services, the studio and directions.",
+		imageAlt:
+			"Dona Sobrancelha homepage showing a portrait, studio introduction and booking button",
+		demoLabel: "Visit the site",
+		sourceNote:
+			"README, workflow and public site checked on December 6, 2026, when the screenshot was taken.",
+	},
+	{
+		...baseProject("quadrafacil"),
+		kind: "Sports court booking",
+		summary:
+			"A sports court booking system with availability, reservations and an administrative dashboard.",
+		problem:
+			"Centralize court schedules and help players and administrators avoid overlapping bookings.",
+		solution:
+			"Players view availability by date and manage bookings. Administrators monitor dashboard indicators, maintain records and view reservations.",
+		engineering: [
+			"React and Material UI on the frontend, with an Express API and PostgreSQL accessed through Prisma.",
+			"The application checks for overlapping bookings on create and update. The database prevents exact duplicate time slots for the same court and date.",
+		],
+		result:
+			"Bootcamp project with public source code, a data model and setup instructions.",
+		team: "A team project by Squad 03 for the Avanti Full Stack Bootcamp's DFS-2026.2 challenge at Instituto Atlântico.",
+		imageAlt:
+			"QuadraFácil homepage introducing the sports court booking system",
+		sourceNote:
+			"Project README and Arthur's LinkedIn recap of Squad 03. Screenshot from a local run of the public repository.",
+	},
+	{
+		...baseProject("open-cv-template"),
+		kind: "Open source",
+		summary:
+			"A responsive, print-ready résumé template in HTML, CSS and JavaScript that anyone can copy, customize and publish.",
+		problem:
+			"Students and professionals need a simple way to create a résumé online and generate a version suited for printing.",
+		solution:
+			"The repository provides an editable template and a customization guide. The same page works as an online résumé and as the basis for a printed copy.",
+		engineering: [
+			"HTML, CSS and JavaScript with no external libraries. Print rules live in the template's own stylesheet.",
+			"The static files can be published on GitHub Pages. The project uses the MIT license.",
+		],
+		result:
+			"An open-source template with usage instructions and a published résumé example.",
+		imageAlt:
+			"Résumé template in the browser, showing placeholder fields and a print option",
+		demoLabel: "View published example",
+		sourceNote:
+			"README and Arthur's launch post on LinkedIn. The screenshot uses the template's sample data.",
 	},
 	{
 		...baseProject("home-expense-control"),
@@ -384,11 +611,12 @@ const english: Project[] = [
 			"The QR code points to a shareable ticket with an opaque code. Gate validation checks server state to reject reuse and tickets for canceled events.",
 		],
 		result:
-			"An MVP with public repository, ADRs, tests and web demo. There are no real payments or public adoption metrics; the displayed screenshot is historical.",
-		imageAlt: "Historical screenshot of Plateia's seat selection interface",
+			"The public demo presents its catalog in a style inspired by event posters. Checkout uses simulated payments with no real charges.",
+		imageAlt:
+			"Plateia homepage introducing the event schedule in yellow and blue",
 		tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "Tickets"],
 		sourceNote:
-			"Sources: Plateia repository README, ADRs and tests, reviewed on October 14, 2026; the public demo was accessible that day. Historical screenshot not yet compared with the current interface.",
+			"Sources: Plateia repository README, ADRs and tests. Public homepage captured on December 6, 2026.",
 	},
 ];
 

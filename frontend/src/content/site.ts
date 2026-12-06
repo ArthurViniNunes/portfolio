@@ -29,7 +29,7 @@ const pt: EngineeringDocument[] = [
 		summary:
 			"Como Workers, D1 e limites por capacidade sustentam um produto usado em eventos.",
 		tags: ["Cloudflare Workers", "D1", "Arquitetura", "ADR"],
-		project: "Plataforma de Exames de Judô",
+		project: "Ryogan",
 		context:
 			"A plataforma cresceu de avaliações práticas para reunir identidade, provas teóricas, kata, eventos, administração e estudo. Esses fluxos compartilham dados e precisam continuar simples de publicar e operar, inclusive durante eventos com conexão instável.",
 		choice:
@@ -102,7 +102,7 @@ const en: EngineeringDocument[] = [
 		summary:
 			"How Workers, D1 and capability boundaries support a product used at live events.",
 		tags: ["Cloudflare Workers", "D1", "Architecture", "ADR"],
-		project: "Judo Exam Platform",
+		project: "Ryogan",
 		context:
 			"The platform grew from practical assessments into identity, theory exams, kata, events, administration and study. These flows share data and must remain straightforward to deploy and operate, including at events with unstable connectivity.",
 		choice:

@@ -4,7 +4,7 @@ const pt = {
 	meta: {
 		home: [
 			"DevOps e desenvolvimento Full Stack",
-			"Arthur Nunes: DevOps na IGEOS, produtos web e decisões de engenharia.",
+			"Conheça o Ryogan, principal produto de Arthur Nunes, e seus projetos de desenvolvimento web e engenharia.",
 		],
 		work: [
 			"Projetos",
@@ -98,11 +98,10 @@ const pt = {
 		title: "Produtos web, da interface à arquitetura.",
 		description:
 			"Sou Arthur. Trabalho com DevOps na IGEOS e construo experiências web, conectando infraestrutura, código e produto.",
-		work: "Conhecer projetos",
+		flagship: "Conhecer o Ryogan",
 		resume: "Meus currículos",
 		selected: "Projetos selecionados",
 		workTitle: "Ideias que viraram produto.",
-		featured: "Produto em destaque",
 		explore: "Explore por interesse.",
 		engineering: "Decisões e documentação técnica",
 		learning: "Estudos e resolução de problemas",
@@ -140,7 +139,7 @@ const pt = {
 		missingText: "Este endereço não corresponde a um projeto publicado.",
 		historical:
 			"Captura do portfólio anterior. A interface pode ter mudado desde então.",
-		repositoryImage: "Captura publicada no README do projeto.",
+		repositoryImage: "Captura da versão disponível no repositório do projeto.",
 		productionImage:
 			"Captura do ambiente de produção na data indicada nas fontes.",
 		scope: "Participação e contexto",
@@ -152,7 +151,7 @@ const pt = {
 		caption: "Arthur Vinicius Carneiro Nunes",
 		storyTitle: "O código conta parte da história.",
 		story:
-			"Meus projetos passam por interfaces React, APIs e organização de dados. Na Plataforma de Exames de Judô, transformei regras de avaliação em um produto completo, com jornadas para alunos e avaliadores, operação em eventos e decisões de arquitetura registradas. Em outros projetos, exploro colaboração, finanças e organização de informações.",
+			"No Ryogan, meu principal produto, transformo regras de graduação no judô em ferramentas para alunos e professores, do estudo à operação de eventos. Em outros projetos, exploro colaboração, visualização de dados e aplicações web.",
 		story2:
 			"Aqui você pode entrar pela experiência de uso e avançar até a documentação técnica. É assim que prefiro apresentar meu trabalho: com contexto e algo concreto para explorar.",
 		focusTitle: "Três perspectivas sobre o mesmo produto.",
@@ -161,7 +160,7 @@ const pt = {
 				title: "A experiência",
 				text: "Interfaces, fluxos e feedback que ajudam a entender o que fazer.",
 				link: "/work/judo-exam-platform",
-				action: "Explorar a Plataforma de Exames de Judô",
+				action: "Explorar o Ryogan",
 			},
 			{
 				title: "As regras",
@@ -268,7 +267,7 @@ const en: typeof pt = {
 	meta: {
 		home: [
 			"DevOps and Full Stack Development",
-			"Arthur Nunes: DevOps at IGEOS, web products and engineering decisions.",
+			"Explore Ryogan, Arthur Nunes's flagship product, and his work in web development and engineering.",
 		],
 		work: [
 			"Projects",
@@ -361,11 +360,10 @@ const en: typeof pt = {
 		title: "Web products, from interface to architecture.",
 		description:
 			"I'm Arthur. I work in DevOps at IGEOS and build web experiences, connecting infrastructure, code and products.",
-		work: "Explore projects",
+		flagship: "Explore Ryogan",
 		resume: "My résumés",
 		selected: "Selected projects",
 		workTitle: "Ideas turned into products.",
-		featured: "Featured product",
 		explore: "Explore by interest.",
 		engineering: "Decisions and technical documentation",
 		learning: "Studies and problem solving",
@@ -403,7 +401,8 @@ const en: typeof pt = {
 		missingText: "This address does not match a published project.",
 		historical:
 			"Screenshot from the previous portfolio. The interface may have changed since then.",
-		repositoryImage: "Screenshot published in the project's README.",
+		repositoryImage:
+			"Screenshot of the version available in the project repository.",
 		productionImage:
 			"Screenshot captured from production on the date listed in the sources.",
 		scope: "Contribution and context",
@@ -415,7 +414,7 @@ const en: typeof pt = {
 		caption: "Arthur Vinicius Carneiro Nunes",
 		storyTitle: "Code tells part of the story.",
 		story:
-			"My projects span React interfaces, APIs and data organization. In the Judo Exam Platform, I turned assessment rules into a complete product with student and evaluator journeys, live-event operations and recorded architecture decisions. Other projects explore collaboration, finance and information organization.",
+			"In Ryogan, my flagship product, I turn judo promotion rules into tools for students and instructors, from studying to running events. My other projects explore collaboration, data visualization and web applications.",
 		story2:
 			"Here, you can start with the user experience and go deeper into technical documentation. That is how I prefer to present my work: with context and something concrete to explore.",
 		focusTitle: "Three perspectives on the same product.",
@@ -424,7 +423,7 @@ const en: typeof pt = {
 				title: "The experience",
 				text: "Interfaces, flows and feedback that help people understand what to do.",
 				link: "/work/judo-exam-platform",
-				action: "Explore the Judo Exam Platform",
+				action: "Explore Ryogan",
 			},
 			{
 				title: "The rules",
